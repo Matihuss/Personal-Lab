@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Null Moon Studio — Matias Huss</title>
+<meta name="description" content="Null Moon Studio: juegos, experimentos y portfolio de Matias Huss.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07040f; --bg2:#0e0820; --pink:#ff2bd6; --cyan:#21f3ff; --violet:#8a5cff;
+    --yellow:#ffe45e; --text:#e9e3ff; --muted:#9c8fc4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:'VT323',monospace; font-size:22px; line-height:1.35;
+    overflow-x:hidden; min-height:100vh;
+  }
+  /* CRT overlay */
+  body::after{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:50;
+    background:repeating-linear-gradient(to bottom, rgba(255,255,255,.035) 0 1px, transparent 1px 3px);
+    mix-blend-mode:overlay;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:49;
+    background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.65) 100%);
+  }
+  #stars{position:fixed; inset:0; z-index:0}
+  main{position:relative; z-index:1; max-width:1000px; margin:0 auto; padding:0 22px}
+  a{color:inherit}
+
+  /* nav */
+  nav{display:flex; justify-content:space-between; align-items:center; padding:22px 0; gap:16px; flex-wrap:wrap}
+  .logo{font-family:'Press Start 2P'; font-size:12px; letter-spacing:2px; color:var(--cyan); text-decoration:none; text-shadow:0 0 8px var(--cyan)}
+  nav ul{list-style:none; display:flex; gap:22px}
+  nav ul a{text-decoration:none; color:var(--muted); transition:.2s}
+  nav ul a:hover{color:var(--pink); text-shadow:0 0 8px var(--pink)}
+
+  /* hero */
+  .hero{min-height:82vh; display:grid; grid-template-columns:1.3fr 1fr; align-items:center; gap:30px}
+  .tag{color:var(--yellow); font-size:20px; letter-spacing:3px}
+  .tag::before{content:"> "; color:var(--pink)}
+  h1{
+    font-family:'Press Start 2P'; font-size:clamp(28px,5.4vw,54px); line-height:1.25; margin:18px 0 22px;
+    position:relative; color:#fff;
+    text-shadow:0 0 6px #fff, 0 0 18px var(--pink), 0 0 40px var(--pink);
+  }
+  h1 .glitch{position:relative; display:inline-block}
+  h1 .glitch::before,h1 .glitch::after{
+    content:attr(data-text); position:absolute; left:0; top:0; width:100%; overflow:hidden; text-shadow:none;
+  }
+  h1 .glitch::before{color:var(--cyan); animation:g1 3.2s infinite steps(1); clip-path:inset(0 0 55% 0)}
+  h1 .glitch::after{color:var(--pink); animation:g2 2.7s infinite steps(1); clip-path:inset(55% 0 0 0)}
+  @keyframes g1{0%,92%,100%{transform:none;opacity:0}93%{transform:translate(-4px,-2px);opacity:1}96%{transform:translate(3px,1px);opacity:1}}
+  @keyframes g2{0%,88%,100%{transform:none;opacity:0}89%{transform:translate(4px,2px);opacity:1}93%{transform:translate(-3px,0);opacity:1}}
+  .lead{color:var(--muted); max-width:30em}
+  .lead b{color:var(--text); font-weight:normal}
+  .cursor{display:inline-block; width:.55em; height:1em; background:var(--cyan); vertical-align:-3px; animation:blink 1s steps(1) infinite; box-shadow:0 0 8px var(--cyan)}
+  @keyframes blink{50%{opacity:0}}
+  .btns{display:flex; gap:14px; margin-top:28px; flex-wrap:wrap}
+  .btn{
+    font-family:'Press Start 2P'; font-size:11px; text-decoration:none; padding:14px 18px;
+    border:2px solid var(--cyan); color:var(--cyan); box-shadow:0 0 10px rgba(33,243,255,.4), inset 0 0 10px rgba(33,243,255,.2);
+    transition:.15s;
+  }
+  .btn:hover{background:var(--cyan); color:var(--bg); box-shadow:0 0 25px var(--cyan)}
+  .btn.pink{border-color:var(--pink); color:var(--pink); box-shadow:0 0 10px rgba(255,43,214,.4), inset 0 0 10px rgba(255,43,214,.2)}
+  .btn.pink:hover{background:var(--pink); color:var(--bg); box-shadow:0 0 25px var(--pink)}
+
+  /* null moon */
+  .moon-wrap{position:relative; aspect-ratio:1; max-width:380px; width:100%; justify-self:center}
+  .sun{
+    position:absolute; inset:8%; border-radius:50%;
+    background:linear-gradient(180deg, var(--yellow) 0%, var(--pink) 60%, var(--violet) 100%);
+    box-shadow:0 0 60px rgba(255,43,214,.6);
+    -webkit-mask:repeating-linear-gradient(to bottom, #000 0 14px, transparent 14px 18px);
+            mask:repeating-linear-gradient(to bottom, #000 0 14px, transparent 14px 18px);
+    animation:float 6s ease-in-out infinite;
+  }
+  .eclipse{
+    position:absolute; width:62%; height:62%; border-radius:50%; background:var(--bg);
+    top:12%; left:30%; box-shadow:0 0 0 2px rgba(33,243,255,.6), 0 0 30px rgba(33,243,255,.5);
+    animation:float 6s ease-in-out infinite reverse;
+  }
+  .moon-label{position:absolute; bottom:-6px; width:100%; text-align:center; font-family:'Press Start 2P'; font-size:10px; color:var(--cyan); letter-spacing:4px}
+  @keyframes float{50%{transform:translateY(-10px)}}
+
+  /* grid floor */
+  .floor{
+    position:fixed; left:-50%; right:-50%; bottom:0; height:38vh; z-index:0; pointer-events:none;
+    background:
+      linear-gradient(to top, rgba(255,43,214,.0), var(--bg) 95%),
+      repeating-linear-gradient(90deg, rgba(255,43,214,.35) 0 2px, transparent 2px 80px),
+      repeating-linear-gradient(0deg, rgba(255,43,214,.35) 0 2px, transparent 2px 60px);
+    transform:perspective(300px) rotateX(60deg); transform-origin:bottom;
+    animation:run 2.5s linear infinite; opacity:.45;
+  }
+  @keyframes run{to{background-position:0 0,0 0,0 60px}}
+
+  /* sections */
+  section{padding:80px 0 30px}
+  h2{
+    font-family:'Press Start 2P'; font-size:clamp(16px,2.6vw,22px); color:var(--cyan);
+    text-shadow:0 0 10px var(--cyan); margin-bottom:10px;
+  }
+  h2 span{color:var(--pink); text-shadow:0 0 10px var(--pink)}
+  .sub{color:var(--muted); margin-bottom:34px}
+
+  /* project cards */
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px}
+  .card{
+    position:relative; display:flex; flex-direction:column; gap:10px; text-decoration:none;
+    background:linear-gradient(160deg, rgba(138,92,255,.12), rgba(14,8,32,.85));
+    border:1px solid rgba(138,92,255,.45); padding:22px 20px 20px; min-height:220px;
+    transition:transform .2s, border-color .2s, box-shadow .2s; backdrop-filter:blur(3px);
+  }
+  .card:hover{transform:translateY(-6px); border-color:var(--pink); box-shadow:0 0 0 1px var(--pink), 0 10px 40px rgba(255,43,214,.35)}
+  .card .num{font-family:'Press Start 2P'; font-size:10px; color:var(--violet)}
+  .card h3{font-family:'Press Start 2P'; font-size:13px; line-height:1.5; color:#fff}
+  .card p{color:var(--muted); font-size:19px; flex:1}
+  .chip{align-self:flex-start; font-size:16px; padding:2px 10px; border:1px solid currentColor; letter-spacing:1px}
+  .itch{color:#ff5b6e} .unity{color:var(--cyan)} .roblox{color:var(--yellow)}
+  .card .go{font-family:'Press Start 2P'; font-size:9px; color:var(--pink); opacity:0; transition:.2s}
+  .card:hover .go{opacity:1}
+
+  /* about */
+  .about{display:grid; grid-template-columns:1fr 1fr; gap:30px}
+  .terminal{
+    background:rgba(5,3,12,.85); border:1px solid rgba(33,243,255,.4); padding:20px;
+    box-shadow:0 0 30px rgba(33,243,255,.12);
+  }
+  .terminal .bar{display:flex; gap:7px; margin-bottom:14px}
+  .terminal .bar i{width:11px; height:11px; border-radius:50%; background:var(--pink)}
+  .terminal .bar i:nth-child(2){background:var(--yellow)} .terminal .bar i:nth-child(3){background:var(--cyan)}
+  .terminal p{margin:4px 0}
+  .k{color:var(--pink)} .v{color:var(--cyan)} .c{color:var(--muted)}
+  .xp{list-style:none}
+  .xp li{padding:12px 0; border-bottom:1px dashed rgba(138,92,255,.35)}
+  .xp li b{font-weight:normal; color:var(--yellow)}
+  .bar-skill{height:10px; background:rgba(255,255,255,.07); margin-top:6px; position:relative; overflow:hidden}
+  .bar-skill span{position:absolute; inset:0 auto 0 0; background:linear-gradient(90deg,var(--violet),var(--pink)); box-shadow:0 0 10px var(--pink)}
+
+  /* lab */
+  .lab-box{
+    border:2px solid var(--pink); box-shadow:0 0 25px rgba(255,43,214,.3), inset 0 0 25px rgba(255,43,214,.12);
+    background:rgba(5,3,12,.8); position:relative;
+  }
+  #game{display:block; width:100%; height:340px; cursor:crosshair}
+  .hud{display:flex; justify-content:space-between; padding:10px 16px; font-family:'Press Start 2P'; font-size:10px; color:var(--cyan); border-top:1px solid rgba(255,43,214,.5)}
+  .lab-list{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:26px}
+  .exp{border:1px dashed rgba(33,243,255,.45); padding:16px; color:var(--muted)}
+  .exp b{display:block; color:var(--text); font-weight:normal; font-size:21px}
+  .exp .status{font-size:16px; color:var(--yellow)}
+
+  footer{padding:70px 0 50px; text-align:center; color:var(--muted)}
+  footer .links{display:flex; justify-content:center; gap:22px; margin-bottom:18px; flex-wrap:wrap}
+  footer .links a{text-decoration:none; color:var(--cyan)}
+  footer .links a:hover{color:var(--pink); text-shadow:0 0 8px var(--pink)}
+  .small{font-size:17px}
+
+  .reveal{opacity:0; transform:translateY(20px); transition:.7s}
+  .reveal.on{opacity:1; transform:none}
+
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr; text-align:left; padding-top:20px}
+    .moon-wrap{max-width:240px; grid-row:1}
+    .about{grid-template-columns:1fr}
+    nav ul{gap:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important; transition:none!important}
+  }
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="floor"></div>
+
+<main>
+  <nav>
+    <a class="logo" href="#">NULL//MOON</a>
+    <ul>
+      <li><a href="#juegos">juegos</a></li>
+      <li><a href="#sobre">sobre mí</a></li>
+      <li><a href="#lab">lab</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="tag">NULL MOON STUDIO</div>
+      <h1><span class="glitch" data-text="MATIAS">MATIAS</span><br><span class="glitch" data-text="HUSS">HUSS</span></h1>
+      <p class="lead">Hago <b>videojuegos</b>. Por ahora chicos, raros y un poco liminales, mientras aprendo a hacerlos más grandes. Estudio programación y todo lo que aprendo termina acá<span class="cursor"></span></p>
+      <div class="btns">
+        <a class="btn pink" href="#juegos">▶ JUGAR</a>
+        <a class="btn" href="https://matikush.itch.io/" target="_blank" rel="noopener">ITCH.IO</a>
+      </div>
+    </div>
+    <div class="moon-wrap" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="eclipse"></div>
+      <div class="moon-label">// NULL</div>
+    </div>
+  </header>
+
+  <section id="juegos" class="reveal">
+    <h2>01 <span>//</span> JUEGOS</h2>
+    <p class="sub">Selección de cosas que hice. Click para jugar.</p>
+    <div class="grid">
+      <a class="card" href="https://matikush.itch.io/donde" target="_blank" rel="noopener">
+        <span class="num">#001</span>
+        <h3>DÓNDE</h3>
+        <p>Mi juego publicado en itch.io.</p>
+        <span class="chip itch">itch.io</span>
+        <span class="go">JUGAR →</span>
+      </a>
+      <a class="card" href="https://play.unity.com/es/games/392c6453-d851-46c0-bcac-f3f22da8ce79/portfolio-avoiding-the-glitch" target="_blank" rel="noopener">
+        <span class="num">#002</span>
+        <h3>AVOIDING THE GLITCH</h3>
+        <p>Portfolio jugable hecho en Unity. Esquivá el glitch.</p>
+        <span class="chip unity">Unity Play</span>
+        <span class="go">JUGAR →</span>
+      </a>
+      <a class="card" href="https://play.unity.com/es/games/41fc5359-412e-45ea-81bc-c962c6b1a0fb/recoleccion-estrellas-liminal" target="_blank" rel="noopener">
+        <span class="num">#003</span>
+        <h3>RECOLECCIÓN DE ESTRELLAS: LIMINAL</h3>
+        <p>Juego de práctica en Unity: juntar estrellas en un espacio liminal.</p>
+        <span class="chip unity">Unity Play</span>
+        <span class="go">JUGAR →</span>
+      </a>
+      <a class="card" href="https://www.roblox.com/es/games/74119306752618/Circle-Runner-Backroom" target="_blank" rel="noopener">
+        <span class="num">#004</span>
+        <h3>CIRCLE RUNNER: BACKROOM</h3>
+        <p>Un runner en los backrooms, hecho en Roblox.</p>
+        <span class="chip roblox">Roblox</span>
+        <span class="go">JUGAR →</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="sobre" class="reveal">
+    <h2>02 <span>//</span> SOBRE MÍ</h2>
+    <p class="sub">Player 1, todavía en el tutorial.</p>
+    <div class="about">
+      <div class="terminal">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <p><span class="k">nombre</span>: <span class="v">"Matias Huss"</span></p>
+        <p><span class="k">alias</span>: <span class="v">"matikush"</span></p>
+        <p><span class="k">clase</span>: <span class="v">"game dev aprendiz"</span></p>
+        <p><span class="k">misión</span>: <span class="v">"hacer juegos"</span></p>
+        <p><span class="k">motores</span>: [<span class="v">"Unity"</span>, <span class="v">"Roblox Studio"</span>]</p>
+        <p class="c">// cargando siguiente nivel...<span class="cursor"></span></p>
+      </div>
+      <ul class="xp">
+        <li><b>▸ UNQUI</b> · Programación, cursando el 2do cuatrimestre.</li>
+        <li><b>▸ Da Vinci</b> · Un cuatrimestre de desarrollo de videojuegos.</li>
+        <li><b>▸ Unity / C#</b><div class="bar-skill"><span style="width:45%"></span></div></li>
+        <li><b>▸ Roblox / Lua</b><div class="bar-skill"><span style="width:35%"></span></div></li>
+        <li><b>▸ Ganas de seguir</b><div class="bar-skill"><span style="width:100%"></span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="lab" class="reveal">
+    <h2>03 <span>//</span> LAB</h2>
+    <p class="sub">Experimentos, prototipos y cosas a medio hacer. Probá este: atrapá las estrellas antes de que las alcance la luna nula.</p>
+    <div class="lab-box">
+      <canvas id="game" aria-label="Minijuego: atrapá las estrellas"></canvas>
+      <div class="hud"><span id="score">ESTRELLAS: 0</span><span id="best">RÉCORD: 0</span></div>
+    </div>
+    <div class="lab-list">
+      <div class="exp"><b>Atrapa-estrellas</b>Minijuego en canvas + JS puro.<div class="status">● jugable</div></div>
+      <div class="exp"><b>Próximo experimento</b>Lo que esté probando ahora.<div class="status">● en progreso</div></div>
+      <div class="exp"><b>Idea en el cajón</b>Algo que todavía no empecé.<div class="status">● idea</div></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="links">
+      <a href="https://matikush.itch.io/" target="_blank" rel="noopener">itch.io</a>
+      <a href="https://play.unity.com/es/user/2f9c9211-aafd-451a-85ea-894b1ce7e4fd" target="_blank" rel="noopener">Unity Play</a>
+      <a href="https://www.roblox.com/es/games/74119306752618/Circle-Runner-Backroom" target="_blank" rel="noopener">Roblox</a>
+      <!-- <a href="mailto:hola@nullmoonstudio.com">mail</a> -->
+    </div>
+    <p class="small">© <span id="y"></span> Null Moon Studio · hecho a mano por Matias Huss</p>
+  </footer>
+</main>
+
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+
+/* ---- starfield ---- */
+(() => {
+  const c = document.getElementById('stars'), x = c.getContext('2d');
+  let w, h, stars = [];
+  const colors = ['#ffffff','#21f3ff','#ff2bd6','#8a5cff'];
+  function size(){
+    w = c.width = innerWidth; h = c.height = innerHeight;
+    stars = Array.from({length: Math.floor(w*h/6000)}, () => ({
+      x: Math.random()*w, y: Math.random()*h, z: Math.random()*1.5+.3,
+      c: colors[Math.random()*colors.length|0], t: Math.random()*6.28
+    }));
+  }
+  size(); addEventListener('resize', size);
+  let mx = 0, my = 0;
+  addEventListener('mousemove', e => { mx = (e.clientX/w - .5); my = (e.clientY/h - .5); });
+  (function loop(){
+    x.clearRect(0,0,w,h);
+    for (const s of stars){
+      s.t += .03;
+      const a = .4 + Math.sin(s.t)*.3;
+      x.globalAlpha = a; x.fillStyle = s.c;
+      x.fillRect(s.x - mx*s.z*20, s.y - my*s.z*20, s.z*1.6, s.z*1.6);
+    }
+    x.globalAlpha = 1;
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ---- reveal on scroll ---- */
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('on')), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---- lab minigame: atrapá las estrellas ---- */
+(() => {
+  const c = document.getElementById('game'), g = c.getContext('2d');
+  const scoreEl = document.getElementById('score'), bestEl = document.getElementById('best');
+  let W, H, stars = [], parts = [], score = 0, best = 0, moon, spawn = 0, over = false, started = false;
+  try { best = +localStorage.getItem('nm_best') || 0; } catch(e) {}
+  bestEl.textContent = 'RÉCORD: ' + best;
+
+  function size(){
+    const r = c.getBoundingClientRect(), d = devicePixelRatio || 1;
+    W = r.width; H = r.height; c.width = W*d; c.height = H*d; g.setTransform(d,0,0,d,0,0);
+  }
+  function reset(){
+    stars = []; parts = []; score = 0; over = false;
+    moon = {x: W/2, y: H/2, r: 22, vx: 0, vy: 0};
+    scoreEl.textContent = 'ESTRELLAS: 0';
+  }
+  size(); reset(); addEventListener('resize', size);
+
+  function addStar(){
+    stars.push({x: 30 + Math.random()*(W-60), y: 30 + Math.random()*(H-60), life: 420, t: 0,
+      c: Math.random() < .5 ? '#21f3ff' : '#ffe45e'});
+  }
+  function burst(x0, y0, col){
+    for (let i=0;i<14;i++){ const a = Math.random()*6.28, s = Math.random()*3+1;
+      parts.push({x:x0, y:y0, vx:Math.cos(a)*s, vy:Math.sin(a)*s, l:30, c:col}); }
+  }
+  function pos(e){ const r = c.getBoundingClientRect(); const p = e.touches ? e.touches[0] : e; return {x:p.clientX-r.left, y:p.clientY-r.top}; }
+  function click(e){
+    const p = pos(e);
+    if (!started || over){ started = true; reset(); return; }
+    for (let i = stars.length-1; i >= 0; i--){
+      const s = stars[i];
+      if (Math.hypot(s.x-p.x, s.y-p.y) < 22){
+        burst(s.x, s.y, s.c); stars.splice(i,1); score++;
+        scoreEl.textContent = 'ESTRELLAS: ' + score;
+        if (score > best){ best = score; bestEl.textContent = 'RÉCORD: ' + best; try{ localStorage.setItem('nm_best', best);}catch(e){} }
+        return;
+      }
+    }
+  }
+  c.addEventListener('mousedown', click);
+  c.addEventListener('touchstart', e => { e.preventDefault(); click(e); }, {passive:false});
+
+  function star(x, y, r, col, rot){
+    g.save(); g.translate(x,y); g.rotate(rot); g.beginPath();
+    for (let i=0;i<10;i++){ const rr = i%2 ? r*.45 : r; const a = i*Math.PI/5;
+      g.lineTo(Math.cos(a)*rr, Math.sin(a)*rr); }
+    g.closePath(); g.fillStyle = col; g.shadowColor = col; g.shadowBlur = 15; g.fill(); g.restore();
+  }
+
+  function text(t, y, size, col){
+    g.font = size + "px 'Press Start 2P'"; g.textAlign = 'center';
+    g.fillStyle = col; g.shadowColor = col; g.shadowBlur = 12; g.fillText(t, W/2, y); g.shadowBlur = 0;
+  }
+
+  (function loop(){
+    g.fillStyle = 'rgba(5,3,12,.35)'; g.fillRect(0,0,W,H);
+    if (started && !over){
+      spawn--; if (spawn <= 0){ addStar(); spawn = Math.max(25, 70 - score*2); }
+      // la luna persigue la estrella más cercana
+      let target = null, dmin = 1e9;
+      for (const s of stars){ const d = Math.hypot(s.x-moon.x, s.y-moon.y); if (d < dmin){ dmin = d; target = s; } }
+      if (target){
+        const sp = .06 + score*.004;
+        moon.vx += (target.x - moon.x) * sp * .02; moon.vy += (target.y - moon.y) * sp * .02;
+      }
+      moon.vx *= .93; moon.vy *= .93; moon.x += moon.vx; moon.y += moon.vy;
+      for (let i = stars.length-1; i >= 0; i--){
+        const s = stars[i]; s.t += .05; s.life--;
+        if (Math.hypot(s.x-moon.x, s.y-moon.y) < moon.r + 8){ burst(s.x, s.y, '#ff2bd6'); stars.splice(i,1); over = true; break; }
+        if (s.life <= 0) stars.splice(i,1);
+      }
+    }
+    for (const s of stars) star(s.x, s.y, 10 + Math.sin(s.t)*2, s.c, s.t*.3);
+    for (let i = parts.length-1; i >= 0; i--){
+      const p = parts[i]; p.x += p.vx; p.y += p.vy; p.l--;
+      g.globalAlpha = p.l/30; g.fillStyle = p.c; g.fillRect(p.x, p.y, 3, 3);
+      if (p.l <= 0) parts.splice(i,1);
+    }
+    g.globalAlpha = 1;
+    // luna nula
+    if (started){
+      g.beginPath(); g.arc(moon.x, moon.y, moon.r, 0, 6.28);
+      g.fillStyle = '#07040f'; g.strokeStyle = '#ff2bd6'; g.lineWidth = 2;
+      g.shadowColor = '#ff2bd6'; g.shadowBlur = 20; g.fill(); g.stroke(); g.shadowBlur = 0;
+    }
+    if (!started) { text('ATRAPA-ESTRELLAS', H/2 - 14, 16, '#ff2bd6'); text('CLICK PARA EMPEZAR', H/2 + 22, 10, '#21f3ff'); }
+    else if (over) { text('LA LUNA NULA GANÓ', H/2 - 14, 14, '#ff2bd6'); text('CLICK PARA REINTENTAR', H/2 + 22, 10, '#21f3ff'); }
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>
