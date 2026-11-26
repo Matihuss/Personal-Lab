@@ -194,7 +194,7 @@
     <div>
       <div class="tag">NULL MOON STUDIO</div>
       <h1><span class="glitch" data-text="MATIAS">MATIAS</span><br><span class="glitch" data-text="HUSS">HUSS</span></h1>
-      <p class="lead">Hago <b>videojuegos</b>. Por ahora chicos, raros y un poco liminales, mientras aprendo a hacerlos más grandes. Estudio programación y todo lo que aprendo termina acá<span class="cursor"></span></p>
+      <p class="lead">Hago <b>videojuegos</b>. Por ahora juegos chicos, raros y un poco liminales, mientras aprendo a hacerlos más grandes. Estudio programación y todo lo que aprendo termina acá<span class="cursor"></span></p>
       <div class="btns">
         <a class="btn pink" href="#juegos">▶ JUGAR</a>
         <a class="btn" href="https://matikush.itch.io/" target="_blank" rel="noopener">ITCH.IO</a>
@@ -213,15 +213,15 @@
     <div class="grid">
       <a class="card" href="https://matikush.itch.io/donde" target="_blank" rel="noopener">
         <span class="num">#001</span>
-        <h3>DÓNDE</h3>
-        <p>Mi juego publicado en itch.io.</p>
+        <h3>DÓNDE ESTÁN?</h3>
+        <p>Un juego que hice en Da Vinci como trabajo final del curso "Introducción a desarrollo de videojuegos" publicado en itch.io.</p>
         <span class="chip itch">itch.io</span>
         <span class="go">JUGAR →</span>
       </a>
       <a class="card" href="https://play.unity.com/es/games/392c6453-d851-46c0-bcac-f3f22da8ce79/portfolio-avoiding-the-glitch" target="_blank" rel="noopener">
         <span class="num">#002</span>
         <h3>AVOIDING THE GLITCH</h3>
-        <p>Portfolio jugable hecho en Unity. Esquivá el glitch.</p>
+        <p>Portfolio jugable hecho en Unity. En la escena final exploté todo lo aprendido en ese momento.</p>
         <span class="chip unity">Unity Play</span>
         <span class="go">JUGAR →</span>
       </a>
@@ -249,9 +249,9 @@
       <div class="terminal">
         <div class="bar"><i></i><i></i><i></i></div>
         <p><span class="k">nombre</span>: <span class="v">"Matias Huss"</span></p>
-        <p><span class="k">alias</span>: <span class="v">"matikush"</span></p>
+        <p><span class="k">alias</span>: <span class="v">"Matt Closer"</span></p>
         <p><span class="k">clase</span>: <span class="v">"game dev aprendiz"</span></p>
-        <p><span class="k">misión</span>: <span class="v">"hacer juegos"</span></p>
+        <p><span class="k">misión</span>: <span class="v">"hacer juegos, contar historias"</span></p>
         <p><span class="k">motores</span>: [<span class="v">"Unity"</span>, <span class="v">"Roblox Studio"</span>]</p>
         <p class="c">// cargando siguiente nivel...<span class="cursor"></span></p>
       </div>
@@ -260,6 +260,7 @@
         <li><b>▸ Da Vinci</b> · Un cuatrimestre de desarrollo de videojuegos.</li>
         <li><b>▸ Unity / C#</b><div class="bar-skill"><span style="width:45%"></span></div></li>
         <li><b>▸ Roblox / Lua</b><div class="bar-skill"><span style="width:35%"></span></div></li>
+        <li><b>▸ HTML</b><div class="bar-skill"><span style="width:75%"></span></div></li>
         <li><b>▸ Ganas de seguir</b><div class="bar-skill"><span style="width:100%"></span></div></li>
       </ul>
     </div>
@@ -267,15 +268,15 @@
 
   <section id="lab" class="reveal">
     <h2>03 <span>//</span> LAB</h2>
-    <p class="sub">Experimentos, prototipos y cosas a medio hacer. Probá este: atrapá las estrellas antes de que las alcance la luna nula.</p>
+    <p class="sub">Experimentos, prototipos y cosas a medio hacer. Probá este: atrapá las estrellas antes de que las alcance Null Moon.</p>
     <div class="lab-box">
       <canvas id="game" aria-label="Minijuego: atrapá las estrellas"></canvas>
       <div class="hud"><span id="score">ESTRELLAS: 0</span><span id="best">RÉCORD: 0</span></div>
     </div>
     <div class="lab-list">
       <div class="exp"><b>Atrapa-estrellas</b>Minijuego en canvas + JS puro.<div class="status">● jugable</div></div>
-      <div class="exp"><b>Próximo experimento</b>Lo que esté probando ahora.<div class="status">● en progreso</div></div>
-      <div class="exp"><b>Idea en el cajón</b>Algo que todavía no empecé.<div class="status">● idea</div></div>
+      <div class="exp"><b>Próximo experimento</b>Cozy horror work simulator.<div class="status">● en progreso</div></div>
+      <div class="exp"><b>Idea en el cajón</b>Un Mate, walking simulator.<div class="status">● idea</div></div>
     </div>
   </section>
 
@@ -413,7 +414,7 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
       g.shadowColor = '#ff2bd6'; g.shadowBlur = 20; g.fill(); g.stroke(); g.shadowBlur = 0;
     }
     if (!started) { text('ATRAPA-ESTRELLAS', H/2 - 14, 16, '#ff2bd6'); text('CLICK PARA EMPEZAR', H/2 + 22, 10, '#21f3ff'); }
-    else if (over) { text('LA LUNA NULA GANÓ', H/2 - 14, 14, '#ff2bd6'); text('CLICK PARA REINTENTAR', H/2 + 22, 10, '#21f3ff'); }
+    else if (over) { text('NULL MOON GANÓ', H/2 - 14, 14, '#ff2bd6'); text('CLICK PARA REINTENTAR', H/2 + 22, 10, '#21f3ff'); }
     requestAnimationFrame(loop);
   })();
 })();
